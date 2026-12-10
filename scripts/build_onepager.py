@@ -74,7 +74,7 @@ def build_html() -> str:
             color: {GOLD}; font-weight: 700; }}
   .brand .dot {{ width: 13px; height: 13px; border-radius: 999px; background: {GOLD}; flex: 0 0 13px; }}
 
-  h1 {{ font-size: 33pt; line-height: 1.04; letter-spacing: -.025em; font-weight: 700;
+  h1 {{ font-size: 26pt; line-height: 1.04; letter-spacing: -.025em; font-weight: 700;
         margin: 20px 0 0; max-width: 6.5in; }}
   h1 .quiet {{ color: {GOLD}; }}
 
@@ -124,7 +124,7 @@ def build_html() -> str:
 
   <div class="brand"><span class="dot"></span> Fleming Analytic Resources</div>
 
-  <h1>AI writes the first draft.<br><span class="quiet">Somebody still has to read it, prove it, and ship it.</span></h1>
+  <h1>AI writes the first draft.<br><span class="quiet">Somebody still has to read it,<br>prove it, and ship it.</span></h1>
 
   <p class="lead">Here's the pitch you've heard all year: AI will do the work of ten
   people. It will. <b>It will also do the work of ten people who don't know they're
