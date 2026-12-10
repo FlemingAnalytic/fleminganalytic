@@ -17,6 +17,7 @@ jobs:
   python:
     name: Python compiles
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
@@ -36,6 +37,7 @@ jobs:
   privacy:
     name: The app-store privacy policy is intact
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
@@ -55,6 +57,7 @@ jobs:
   secrets:
     name: No credentials in the tree
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
         with:
@@ -70,6 +73,7 @@ jobs:
   live:
     name: The site is actually up
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
 
@@ -189,6 +193,7 @@ jobs:
   render:
     name: React routes actually render
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
