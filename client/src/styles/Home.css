@@ -75,6 +75,29 @@
     opacity: 1;
 }
 
+.nav-link:has(.nav-new-badge),
+.nav-mobile-link:has(.nav-new-badge) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0.9;
+}
+
+.nav-new-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.15rem 0.45rem;
+    border-radius: 999px;
+    background: linear-gradient(to right, #818cf8, #c084fc, #f472b6);
+    color: white;
+    font-size: 0.58rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    box-shadow: 0 0 12px rgba(192, 132, 252, 0.45);
+}
+
 .nav-link-active {
     opacity: 1 !important;
     border-bottom: 2px solid #4f46e5;

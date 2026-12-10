@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { BarChart3, Menu, X } from 'lucide-react'
+import { BarChart3, Menu, Sparkles, X } from 'lucide-react'
 import '../styles/Home.css'
 
 const NAV_LINKS = [
@@ -10,8 +10,17 @@ const NAV_LINKS = [
   { label: 'AI Chat',    to: '/chat' },
   { label: 'Astro',      to: '/astro' },
   { label: 'Restaurant', to: '/restaurant' },
+  // static page outside the React app, so it needs a full page load
+  { label: 'Video',      to: '/video/', isNew: true, reloadDocument: true },
   { label: 'Portfolio',  to: '/' },
 ]
+
+const NewBadge = () => (
+  <span className="nav-new-badge" aria-label="new service">
+    <Sparkles size={10} strokeWidth={2.5} />
+    New
+  </span>
+)
 
 const Navbar = () => {
   const location = useLocation()
@@ -32,13 +41,15 @@ const Navbar = () => {
 
         {/* Desktop nav */}
         <div className="nav-links">
-          {NAV_LINKS.map(({ label, to }) => (
+          {NAV_LINKS.map(({ label, to, isNew, reloadDocument }) => (
             <Link
               key={to}
               to={to}
+              reloadDocument={reloadDocument}
               className={`nav-link${isActive(to) ? ' nav-link-active' : ''}`}
             >
               {label}
+              {isNew && <NewBadge />}
             </Link>
           ))}
           <Link to="/contact" className="btn-start">Start a Project</Link>
@@ -53,14 +64,16 @@ const Navbar = () => {
       {/* Mobile dropdown */}
       {menuOpen && (
         <div className="nav-mobile-menu">
-          {NAV_LINKS.map(({ label, to }) => (
+          {NAV_LINKS.map(({ label, to, isNew, reloadDocument }) => (
             <Link
               key={to}
               to={to}
               className={`nav-mobile-link${isActive(to) ? ' nav-link-active' : ''}`}
+              reloadDocument={reloadDocument}
               onClick={() => setMenuOpen(false)}
             >
               {label}
+              {isNew && <NewBadge />}
             </Link>
           ))}
         </div>
