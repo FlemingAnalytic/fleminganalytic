@@ -73,6 +73,16 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      # Every curl in this job gets a time limit and retries. Without them one
+      # connection that never reached the server (run 48606151047, 2026-12-10:
+      # nginx logged nothing from it, while the run 90 s later got all seven
+      # pages in a second) hung for 2 min 15 s and failed the job with a bare
+      # "exit code 28" - red for a network blip, and no page named.
+      - name: Give curl a time limit and retries
+        run: |
+          printf '%s\n' '--connect-timeout 10' '--max-time 30' \
+            '--retry 2' '--retry-delay 5' '--retry-all-errors' > ~/.curlrc
+
       # Static pages are real HTML, so size is a fair proxy for "something
       # is there". React routes are NOT: every one of them serves the same
       # 790-byte shell until JavaScript runs, so curl cannot tell a working
@@ -87,7 +97,11 @@ jobs:
         run: |
           fail=0
           for path in /whitepaper/ /mars/ /13f/ /datacenters/ /fred/ /nuclear/ /pitch/fleming-analytic-onepager.pdf; do
-            bytes=$(curl -sL -o /dev/null -w '%{size_download}' "https://fleminganalytic.com$path")
+            bytes=$(curl -sL -o /dev/null -w '%{size_download}' "https://fleminganalytic.com$path") || {
+              echo "::error::$path did not respond after 3 tries (curl exit $?)"
+              fail=1
+              continue
+            }
             if [ "$bytes" -lt 2000 ]; then
               echo "::error::$path served only ${bytes} bytes"
               fail=1
