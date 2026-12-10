@@ -50,8 +50,8 @@ export default function Approach() {
                 <p style={eyebrow}>Fleming Analytic Resources · How we work</p>
 
                 <h1 style={{ fontSize: 'clamp(28px, 4.2vw, 32px)', lineHeight: 1.12, fontWeight: 600, letterSpacing: '-0.03em',
-                             color: '#fff', margin: '0 0 28px' }}>
-                    Somebody still has to read it, prove it, and ship it.
+                             color: '#fff', margin: '0 0 28px', textWrap: 'balance' }}>
+                    Somebody still has to read&nbsp;it, prove&nbsp;it, and ship&nbsp;it.
                 </h1>
 
                 <p style={lead}>
