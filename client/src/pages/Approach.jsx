@@ -34,11 +34,11 @@ const PHASES = [
     },
     {
         name: 'Review',
-        body: 'A person reads every line and is answerable for it. This is the expensive part, the part that gets skipped, and the reason the rest is worth anything.',
+        body: 'A person reads every line, understands it, tests it and validates it against the real thing — then demos it and gets sign-off from whoever has to live with it. This is the expensive part, the part that gets skipped, and the reason the rest is worth anything.',
     },
     {
         name: 'Hand over',
-        body: 'Into production, in your stack, with a manual generated from the running software rather than written from memory. Software nobody can use is not a delivery.',
+        body: 'Into production, in your stack, with change documentation for whoever approves releases and a manual generated from the running software rather than written from memory. Software nobody can use is not a delivery.',
     },
 ];
 
@@ -61,6 +61,13 @@ export default function Approach() {
                 </p>
 
                 <p style={body}>
+                    And read is the least of it. Somebody has to understand it, test it,
+                    validate it against the real numbers, demo it to the people who'll use
+                    it, get sign-off, write the change documentation and put it into
+                    production. Reading is just where the bill starts.
+                </p>
+
+                <p style={body}>
                     AI didn't remove the work. It moved it. The hours you used to spend
                     producing a draft are the hours you now spend deciding whether the draft
                     is true — and almost nobody has rebudgeted for that.
@@ -73,7 +80,7 @@ export default function Approach() {
                 </p>
 
                 <p style={{ ...body, color: '#fff', fontWeight: 500 }}>
-                    So that's what we sell: the reading.
+                    So that's what we sell: everything after the draft.
                 </p>
 
                 <h2 style={h2}>Four steps</h2>

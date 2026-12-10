@@ -70,9 +70,11 @@ const Home = () => {
                 </h1>
                 <p className="hero-desc">
                     AI didn't remove the work — it moved it. The hours you used to spend producing
-                    a draft are the hours you now spend deciding whether it's true. We do both
-                    halves: drafted at AI speed, then read line by line by a person who answers
-                    for it.
+                    a draft are the hours you now spend deciding whether it's true. And reading
+                    is only the start: somebody has to understand it, test it, validate it, demo
+                    it, get sign-off, document the change and put it into production. We do all
+                    of it — drafted at AI speed, then carried the rest of the way by a person
+                    who answers for it.
                 </p>
                 <div className="hero-actions">
                     <Link to="/approach" className="btn-primary">

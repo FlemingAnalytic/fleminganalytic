@@ -135,18 +135,20 @@ def build_html() -> str:
   <p class="body">AI didn't remove the work — it moved it. The hours you used to spend
   producing a draft are the hours you now spend deciding whether it's true, and almost
   nobody has rebudgeted for that. Do all of it by hand and you pay ten times over for the
-  same output. Ship it unread and you find out what was wrong from a customer.
-  <span class="em">So that's what we sell: the reading.</span></p>
+  same output. Ship it unread and you find out what was wrong from a customer. And reading
+  is the least of it: somebody has to understand it, test it, validate it, demo it, get
+  sign-off, document the change and put it into production.
+  <span class="em">So that's what we sell: everything after the draft.</span></p>
 
   <div class="steps">
     <div class="step"><h3>Scope</h3><p>A week with whoever runs the process and whoever
       pays for it. What breaks, and what "fixed" looks like on a Tuesday.</p></div>
     <div class="step"><h3>Draft</h3><p>AI does the first pass, directed by someone who
       already knows what the output should look like. The fast part.</p></div>
-    <div class="step"><h3>Review</h3><p>A person reads every line and is answerable for
-      it. The expensive part, and the part that gets skipped.</p></div>
-    <div class="step"><h3>Hand over</h3><p>Into production, with a manual generated from
-      the running software. Software nobody can use isn't a delivery.</p></div>
+    <div class="step"><h3>Review</h3><p>A person reads, tests and validates every line,
+      demos it and gets sign-off. The expensive part, and the part that gets skipped.</p></div>
+    <div class="step"><h3>Hand over</h3><p>Into production with change documentation and a
+      manual generated from the running software. Software nobody can use isn't a delivery.</p></div>
   </div>
 
   <div class="proof">
