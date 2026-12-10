@@ -51,7 +51,7 @@ export default function Approach() {
 
                 <h1 style={{ fontSize: 44, lineHeight: 1.12, fontWeight: 600, letterSpacing: '-0.03em',
                              color: '#fff', margin: '0 0 28px' }}>
-                    Somebody still has to read it.
+                    Somebody still has to read it, prove it, and ship it.
                 </h1>
 
                 <p style={lead}>

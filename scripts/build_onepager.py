@@ -124,7 +124,7 @@ def build_html() -> str:
 
   <div class="brand"><span class="dot"></span> Fleming Analytic Resources</div>
 
-  <h1>AI writes the first draft.<br><span class="quiet">Somebody still has to read it.</span></h1>
+  <h1>AI writes the first draft.<br><span class="quiet">Somebody still has to read it, prove it, and ship it.</span></h1>
 
   <p class="lead">Here's the pitch you've heard all year: AI will do the work of ten
   people. It will. <b>It will also do the work of ten people who don't know they're

@@ -66,7 +66,7 @@ const Home = () => {
             <div className="hero-content animate-in">
                 <h1 className="hero-title">
                     AI writes the first draft.
-                    <span className="title-accent">Somebody still has to read it.</span>
+                    <span className="title-accent">Somebody still has to read it, prove it, and ship it.</span>
                 </h1>
                 <p className="hero-desc">
                     AI didn't remove the work — it moved it. The hours you used to spend producing
