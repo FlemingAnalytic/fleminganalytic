@@ -190,6 +190,53 @@ jobs:
           done
           exit $fail
 
+      # Runs only when a check above failed. Twice on 2026-12-10 (runs
+      # 48606151047 and 48609571272) one runner could not open a single
+      # connection to the box while another runner, at the same minute, loaded
+      # every page - and nginx logged nothing from the failing one. That is a
+      # network path question, not a site question, and the job log had
+      # nothing to answer it with. This records which runner it was and where
+      # the connection stops, so the IP can go to the hosting provider.
+      #
+      # Every curl here starts with -q to skip ~/.curlrc: retries are for the
+      # checks, and a diagnostic that retries takes minutes to say "no".
+      # Nothing in this step fails the job; the check above already has.
+      - name: Network diagnostics (only when a check failed)
+        if: failure()
+        run: |
+          set +e
+          host=fleminganalytic.com
+          probe() {  # label, then a command; prints ok/FAILED and how long it took
+            local label=$1; shift
+            local t0=$(date +%s.%N)
+            if "$@" >/dev/null 2>&1; then r=ok; else r=FAILED; fi
+            printf '  %-42s %-6s %ss\n' "$label" "$r" "$(awk -v a="$t0" -v b="$(date +%s.%N)" 'BEGIN{printf "%.1f", b-a}')"
+          }
+
+          echo "runner public IP: $(curl -q -s --max-time 10 https://api.ipify.org || echo unknown)"
+          echo "runner: ${RUNNER_NAME:-?}  region: $(curl -q -s --max-time 5 -H Metadata:true \
+            'http://169.254.169.254/metadata/instance/compute/location?api-version=2021-02-01&format=text' || echo unknown)"
+          echo "$host resolves to: $(getent hosts $host | awk '{print $1}' | paste -sd' ')"
+          echo
+          echo "Can this runner reach the box?"
+          probe "TCP connect $host:443"     timeout 10 bash -c "exec 3<>/dev/tcp/$host/443"
+          probe "TCP connect $host:80"      timeout 10 bash -c "exec 3<>/dev/tcp/$host/80"
+          probe "HTTPS GET https://$host/"  curl -q -sf -o /dev/null --max-time 15 "https://$host/"
+          probe "HTTPS GET api.$host/health" curl -q -sf -o /dev/null --max-time 15 "https://api.$host/health"
+          echo
+          echo "Can this runner reach anything else? (if these fail too, it is the runner's network)"
+          probe "HTTPS GET https://github.com/"    curl -q -sf -o /dev/null --max-time 15 https://github.com/
+          probe "HTTPS GET https://www.google.com/" curl -q -sf -o /dev/null --max-time 15 https://www.google.com/
+          echo
+          echo "Where the connection to $host stops:"
+          curl -q -sv -o /dev/null --connect-timeout 10 "https://$host/" 2>&1 \
+            | grep -E '^\* (Host|  Trying|Connected|Connection timed out|Failed|SSL connection|ALPN)|^< HTTP' \
+            | sed 's/^/  /'
+          echo
+          echo "Route to $host (cloud networks often drop these probes; gaps are normal):"
+          timeout 60 tracepath -n -m 20 "$host" 2>&1 | sed 's/^/  /'
+          exit 0
+
   render:
     name: React routes actually render
     runs-on: ubuntu-latest
