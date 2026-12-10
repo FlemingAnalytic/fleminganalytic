@@ -208,6 +208,12 @@
     margin-bottom: 2rem;
 }
 
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 1.75rem;
+    }
+}
+
 .title-accent {
     background: linear-gradient(to right, #818cf8, #c084fc, #f472b6);
     -webkit-background-clip: text;
