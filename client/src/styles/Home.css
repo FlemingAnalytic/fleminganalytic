@@ -206,6 +206,7 @@
     line-height: 1.05;
     letter-spacing: -0.05em;
     margin-bottom: 2rem;
+    text-wrap: balance;
 }
 
 @media (max-width: 480px) {
