@@ -49,6 +49,7 @@ from apps.cqa.router import router as cqa_router
 from apps.jobberhub.router import router as jobberhub_router
 from apps.lms.auth import router as lms_auth_router
 from apps.lms.router import router as lms_router
+from apps.video_intake.router import router as video_intake_router
 
 # Initialize FastAPI app
 app = FastAPI(
@@ -144,6 +145,7 @@ app.include_router(cqa_router)  # CodeQuest Academy
 app.include_router(jobberhub_router)  # JobberHub
 app.include_router(lms_auth_router)  # LMS Auth
 app.include_router(lms_router)  # LMS CRUD
+app.include_router(video_intake_router)  # Explainer-video intake form (/video/start/)
 
 # =============================================================================
 # CORE ROUTES
